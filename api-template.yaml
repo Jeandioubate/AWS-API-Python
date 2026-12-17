@@ -1,0 +1,35 @@
+openapi: "3.0.1"
+info:
+  title: "API - Python"
+  version: "2026-12-17T10:19:10Z"
+servers:
+- url: "https://olzo3x5wu4.execute-api.eu-west-3.amazonaws.com/{basePath}"
+  variables:
+    basePath:
+      default: "test"
+paths:
+  /users:
+    get:
+      responses:
+        "200":
+          description: "200 response"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Empty"
+      x-amazon-apigateway-integration:
+        type: "aws"
+        uri: "arn:aws:apigateway:eu-west-3:lambda:path/2015-03-31/functions/arn:aws:lambda:eu-west-3:700213287313:function:HelloWorldPython/invocations"
+        httpMethod: "POST"
+        responses:
+          default:
+            statusCode: "200"
+        passthroughBehavior: "when_no_match"
+        timeoutInMillis: 29000
+        contentHandling: "CONVERT_TO_TEXT"
+components:
+  schemas:
+    Empty:
+      title: "Empty Schema"
+      type: "object"
+x-amazon-apigateway-security-policy: "TLS_1_0"
