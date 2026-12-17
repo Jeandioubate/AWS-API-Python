@@ -1,0 +1,21 @@
+
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+
+Description: API REST Python - Exécution locale avec AWS SAM
+
+Resources:
+  HelloWorldFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: .
+      Handler: lambda_function.lambda_handler
+      Role: !Sub arn:aws:iam::${AWS::AccountId}:role/fms-academy-lambda-execution-role
+      Runtime: python3.12
+      Timeout: 10
+      Events:
+        UsersApi:
+          Type: Api
+          Properties:
+            Path: /users
+            Method: ANY
